@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 380px;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #eee;
+        }
+
+        
+        #my-paragraph {
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            transition: all 0.5s ease;
+        }
+
+        
+        #my-paragraph.active {
+            color: #800000;
+            font-weight: bold;
+        }
+
+        .toggle-btn {
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+      
+        .toggle-btn:hover {
+            background-color: #4f46e5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        
+        .toggle-btn.btn-active {
+            background-color: #0d9488;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <p id="my-paragraph">
+            The colors are now independent! The text will turn Maroon and the button will turn Teal when you click.
+        </p>
+
+        <button class="toggle-btn" id="main-button" onclick="handleInteraction()">
+            Execute Change
+        </button>
+    </div>
+
+    <script>
+        function handleInteraction() {
+            const textElement = document.getElementById('my-paragraph');
+            const buttonElement = document.getElementById('main-button');
+
+            
+            textElement.classList.toggle('active');
+
+            buttonElement.classList.toggle('btn-active');
+
+            if (buttonElement.classList.contains('btn-active')) {
+                buttonElement.innerText = "Reset Colors";
+            } else {
+                buttonElement.innerText = "Execute Change";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
